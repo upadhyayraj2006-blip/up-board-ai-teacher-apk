@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Authenticated student academic profile and study preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "displayName": { "type": "string", "description": "Student display name." },
+        "email": { "type": "string", "description": "Optional student email from Google Sign-In." },
+        "board": { "type": "string", "description": "Education board (UP_BOARD, CBSE, etc.)." },
+        "studentClass": { "type": "string", "description": "Target class or exam (CLASS_12, CLASS_10, NEET, JEE, etc.)." },
+        "stream": { "type": "string", "description": "Academic stream (SCIENCE_PCM, SCIENCE_PCB, etc.)." },
+        "subjects": { "type": "array", "description": "Selected subjects (up to 10)." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi"], "description": "Preferred app & tutor language." },
+        "studyGoal": { "type": "string", "description": "Personal target score or learning goal." },
+        "examDate": { "type": "string", "description": "Optional target exam date string." },
+        "dailyStudyMinutes": { "type": "integer", "description": "Available daily study minutes." },
+        "totalStudyMinutes": { "type": "integer", "description": "Accumulated completed study minutes." },
+        "testsCompleted": { "type": "integer", "description": "Total completed mock tests." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "board", "studentClass", "stream", "subjects", "preferredLanguage", "studyGoal", "dailyStudyMinutes", "totalStudyMinutes", "testsCompleted", "createdAt", "updatedAt"]
+    },
+    "MistakeEntry": {
+      "title": "MistakeEntry",
+      "description": "Student mistake notebook item, formula, weak topic, or personal revision note.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "subject": { "type": "string", "description": "Subject name." },
+        "chapter": { "type": "string", "description": "Chapter or unit name." },
+        "category": { "type": "string", "enum": ["INCORRECT_ANSWER", "DIFFICULT_QUESTION", "IMPORTANT_FORMULA", "WEAK_TOPIC", "PERSONAL_NOTE"] },
+        "title": { "type": "string", "description": "Short title for revision." },
+        "questionText": { "type": "string", "description": "Original question or problem text." },
+        "solutionNotes": { "type": "string", "description": "Step-by-step explanation or personal note." },
+        "formula": { "type": "string", "description": "Key formula or law." },
+        "mastered": { "type": "boolean", "description": "Whether student mastered this entry." },
+        "reviewCount": { "type": "integer", "description": "Number of times revised." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "subject", "chapter", "category", "title", "questionText", "solutionNotes", "formula", "mastered", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Personalized study planner task item with completion state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planTitle": { "type": "string" },
+        "dayLabel": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "taskDescription": { "type": "string" },
+        "taskType": { "type": "string", "enum": ["CONCEPT", "REVISION", "PRACTICE", "BREAK"] },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planTitle", "dayLabel", "subject", "chapter", "taskDescription", "taskType", "durationMinutes", "completed", "createdAt", "updatedAt"]
+    },
+    "MockTestResult": {
+      "title": "MockTestResult",
+      "description": "Completed mock test record and performance metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "testType": { "type": "string", "enum": ["SUBJECT_WISE", "CHAPTER_WISE", "MIXED"] },
+        "contentSource": { "type": "string", "enum": ["VERIFIED_CURATED", "AI_GENERATED"] },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "scorePercent": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "summaryNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "chapter", "testType", "contentSource", "totalQuestions", "correctCount", "scorePercent", "durationSeconds", "summaryNotes", "createdAt"]
+    },
+    "PaperAnalysisRecord": {
+      "title": "PaperAnalysisRecord",
+      "description": "Previous question paper analysis report clearly labeling verified vs AI-estimated insights.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "paperTitle": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["PDF", "IMAGE", "TEXT"] },
+        "paperCount": { "type": "integer" },
+        "verifiedStatsAvailable": { "type": "boolean" },
+        "reportSummary": { "type": "string" },
+        "topChapters": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "paperTitle", "sourceType", "paperCount", "verifiedStatsAvailable", "reportSummary", "topChapters", "createdAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Saved AI Teacher, Photo Solver, or Voice Tutor Q&A exchange.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "mode": { "type": "string", "enum": ["TEXT_TUTOR", "PHOTO_SOLVER", "VOICE_TUTOR"] },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "mode", "language", "question", "answer", "createdAt"]
+    },
+    "StudentFeedback": {
+      "title": "StudentFeedback",
+      "description": "Student help/support ticket or content moderation report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["BUG", "CONTENT_ERROR", "FEATURE", "SUPPORT"] },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "message", "status", "createdAt", "updatedAt"]
+    },
+    "CuratedContent": {
+      "title": "CuratedContent",
+      "description": "Admin-managed verified syllabus chapters, past paper entries, or question bank items.",
+      "type": "object",
+      "properties": {
+        "contentType": { "type": "string", "enum": ["SUBJECT", "CHAPTER", "VERIFIED_PAPER", "QUESTION"] },
+        "board": { "type": "string" },
+        "studentClass": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "year": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentType", "board", "studentClass", "subject", "title", "body", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed trusted admin allowlist entry.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile isolated to the authenticated owner."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeEntry" },
+      "description": "Student Mistake Notebook entries synced across devices."
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Personalized study planner tasks for the student."
+    },
+    "/users/{userId}/mockTests/{testId}": {
+      "schema": { "$ref": "#/entities/MockTestResult" },
+      "description": "Mock test attempt results and analytics for the student."
+    },
+    "/users/{userId}/paperAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/PaperAnalysisRecord" },
+      "description": "Saved previous question paper analysis reports."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Saved AI tutor, photo solver, and voice tutor exchanges."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/StudentFeedback" },
+      "description": "Student feedback and support reports."
+    },
+    "/curatedContent/{contentId}": {
+      "schema": { "$ref": "#/entities/CuratedContent" },
+      "description": "Admin-managed verified educational content and syllabus records."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin registry managed via Firebase Console."
+    }
+  }
+}

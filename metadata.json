@@ -1,0 +1,6 @@
+{
+  "name": "UP Board AI Teacher",
+  "description": "AI-powered EdTech app for UP Board Class 12 Science students in Hindi and English with AI Teacher, Photo Question Solver, Previous Paper Analyzer, Study Planner, Mock Tests, Voice Tutor, and Mistake Notebook.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

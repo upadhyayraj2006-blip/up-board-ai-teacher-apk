@@ -1,0 +1,51 @@
+name: Upload Existing UP Board AI Teacher APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - ".build-outputs/app-debug.apk"
+      - ".github/workflows/upload-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  upload-existing-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify existing APK file
+        run: |
+          APK_PATH=".build-outputs/app-debug.apk"
+          if [ ! -f "$APK_PATH" ] || [ ! -s "$APK_PATH" ]; then
+            echo "::error::Expected APK not found at $APK_PATH. Ensure .build-outputs/app-debug.apk was included when pushing to GitHub."
+            exit 1
+          fi
+          ls -lh "$APK_PATH"
+
+      - name: Upload APK as downloadable workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: up-board-ai-teacher-debug-apk
+          path: .build-outputs/app-debug.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release with APK attachment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="debug-build-${{ github.run_number }}"
+          APK_PATH=".build-outputs/app-debug.apk"
+          gh release create "$TAG" "$APK_PATH#UP-Board-AI-Teacher-debug.apk" \
+            --title "UP Board AI Teacher Debug APK ($TAG)" \
+            --notes "Pre-built debug APK uploaded from .build-outputs/app-debug.apk without rebuilding." \
+            --latest
+          echo "Direct APK download URL: https://github.com/${{ github.repository }}/releases/download/${TAG}/UP-Board-AI-Teacher-debug.apk"
